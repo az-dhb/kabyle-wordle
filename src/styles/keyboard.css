@@ -1,0 +1,17 @@
+.keyboard { flex: none; padding: 0 6px 8px; display: flex; flex-direction: column; gap: 6px; }
+.key-row { display: flex; gap: 5px; width: 100%; touch-action: manipulation; }
+.key {
+  flex: 1; height: 50px; min-width: 0; border: 0; border-radius: 4px; padding: 0; display: grid; place-items: center;
+  background: var(--key-bg); color: var(--key-text); font-weight: 700; font-size: 1.15rem; user-select: none;
+  transition: filter 0.1s, background-color 0.3s;
+}
+.key.wide { flex: 1.5; font-size: 0.7rem; }
+.key-row.special .key { border-bottom: 2px solid color-mix(in srgb, var(--text) 25%, transparent); }
+.key:hover { filter: brightness(0.94); }
+.key:active { filter: brightness(0.85); }
+.key[data-state='correct'], .key[data-state='present'], .key[data-state='absent'] { color: #fff; }
+.key[data-state='correct'] { background: var(--correct); }
+.key[data-state='present'] { background: var(--present); }
+.key[data-state='absent'] { background: var(--absent); }
+@media (max-width: 400px) { .keyboard { padding-inline: 3px; } .key-row { gap: 4px; } .key { height: 46px; font-size: 1rem; } .key.wide { font-size: 0.62rem; } }
+@media (max-height: 640px) { .key { height: 40px; } .keyboard { gap: 4px; } }

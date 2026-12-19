@@ -1,0 +1,11 @@
+{
+ "rawEntries": 10928,
+ "accepted": 10923,
+ "rejected": {
+  "invalid_character_or_punctuation": 5
+ },
+ "byPosClass": {
+  "unknown": 10923
+ },
+ "reviewQueue": 0
+}

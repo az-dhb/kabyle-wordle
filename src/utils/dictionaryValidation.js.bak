@@ -1,0 +1,41 @@
+import validWords from '../data/kabyle/valid-words.json';
+import dailyWords from '../data/kabyle/daily-words.json';
+import wordMetadata from '../data/kabyle/word-metadata.json';
+import { isValidKabyleWord, normalizeWord } from './kabyleNormalization.js';
+
+const BLOCKED_POS = ['proper', 'abbreviation', 'affix', 'function'];
+
+/**
+ * Verification levels: 1 = in KabLex, 2 = cross-checked (Anelmad/Amawal), 3 = reviewed by a fluent speaker.
+ * Only level 3 words flagged dailyEligible may ever become a daily answer.
+ */
+export function buildDictionary() {
+  const problems = [];
+  const validSet = new Set();
+  validWords.forEach((word) => {
+    const n = normalizeWord(word);
+    if (isValidKabyleWord(n)) validSet.add(n);
+    else problems.push(`valid-words.json: "${word}" is not exactly five Kabyle letters`);
+  });
+
+  const meta = new Map(wordMetadata.map((m) => [normalizeWord(m.word), m]));
+  const daily = [];
+  dailyWords.forEach((word) => {
+    const n = normalizeWord(word);
+    const m = meta.get(n);
+    if (!isValidKabyleWord(n)) problems.push(`daily-words.json: "${word}" is not exactly five Kabyle letters`);
+    else if (!m) problems.push(`daily-words.json: "${n}" has no metadata, so it was excluded`);
+    else if ((m.verificationLevel ?? 0) < 3 || !m.dailyEligible) problems.push(`daily-words.json: "${n}" is not reviewed (level 3), so it was excluded`);
+    else if (BLOCKED_POS.includes(m.posClass)) problems.push(`daily-words.json: "${n}" is a ${m.posClass}, so it was excluded`);
+    else if (!daily.includes(n)) {
+      daily.push(n);
+      validSet.add(n); // every daily answer is also an accepted guess
+    }
+  });
+
+  const levels = { 1: 0, 2: 0, 3: 0 };
+  meta.forEach((m) => { if (levels[m.verificationLevel] !== undefined) levels[m.verificationLevel] += 1; });
+  return { validSet, dailyWords: daily, meta, problems, stats: { valid: validSet.size, daily: daily.length, levels } };
+}
+
+export const dictionary = buildDictionary();

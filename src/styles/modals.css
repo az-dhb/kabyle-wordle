@@ -1,0 +1,67 @@
+.overlay {
+  position: fixed; inset: 0; z-index: 40; background: var(--overlay); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); animation: fade-in 0.18s ease-out;
+}
+.overlay.closing { animation: fade-out 0.16s ease-in forwards; }
+.modal {
+  position: relative; width: 100%; max-width: 500px; max-height: 100%; overflow-y: auto; background: var(--bg); color: var(--text);
+  border: 1px solid var(--separator); border-radius: 8px; padding: 24px 28px 28px; box-shadow: 0 4px 23px rgba(0, 0, 0, 0.2);
+  animation: modal-in 0.2s ease-out;
+}
+.modal:focus { outline: none; }
+.modal h2 { margin: 0 0 16px; text-align: center; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.modal h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 0.05em; }
+.modal-close { position: absolute; top: 12px; right: 12px; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes modal-in { from { transform: translateY(8px); opacity: 0; } }
+
+.help { font-size: 14px; line-height: 1.4; }
+.help .lead { font-size: 18px; margin: 0 0 12px; }
+.help ul { padding-left: 20px; margin: 0; }
+.help li { margin: 4px 0; }
+.help h3 { text-align: left; margin: 16px 0 10px; text-transform: none; letter-spacing: 0; }
+.example { margin-bottom: 14px; }
+.example p { margin: 6px 0 0; }
+.example-row { display: flex; gap: 5px; }
+.example-row .tile { width: 40px; height: 40px; font-size: 1.5rem; }
+.help .foot { border-top: 1px solid var(--separator); margin: 16px 0 0; padding-top: 12px; }
+
+.result-line { text-align: center; margin: -4px 0 8px; font-size: 15px; }
+.figures { display: flex; justify-content: center; gap: 8px; }
+.figure { flex: 1; max-width: 80px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.figure .value { font-size: 36px; font-weight: 400; line-height: 1.1; }
+.figure .label { font-size: 12px; }
+.distribution { display: flex; flex-direction: column; gap: 4px; }
+.dist-row { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.dist-n { width: 10px; text-align: center; }
+.dist-track { flex: 1; }
+.dist-bar { background: var(--absent); color: #fff; font-weight: 700; text-align: right; padding: 2px 6px; min-width: 20px; transition: width 0.4s; }
+.dist-bar.hl { background: var(--correct); }
+.next { display: flex; align-items: center; justify-content: center; gap: 0; margin-top: 8px; }
+.next > div { flex: 1; text-align: center; }
+.next h3 { margin-top: 8px; }
+.timer { font-size: 32px; font-variant-numeric: tabular-nums; }
+.share {
+  flex: 1; background: var(--correct); color: #fff; border: 0; border-radius: 4px; height: 52px; font-size: 20px; font-weight: 700;
+  margin-left: 12px; max-width: 50%; text-transform: uppercase; transition: filter 0.15s;
+}
+.share:hover { filter: brightness(0.92); }
+
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--separator); }
+.setting:last-child { border-bottom: 0; }
+.setting-title { font-size: 18px; }
+.setting-desc { margin: 2px 0 0; font-size: 12px; color: var(--absent); }
+.switch { flex: none; width: 32px; height: 20px; padding: 2px; border: 0; border-radius: 10px; background: var(--absent); position: relative; transition: background-color 0.2s; }
+.switch[aria-checked='true'] { background: var(--correct); }
+.switch:disabled { opacity: 0.4; cursor: not-allowed; }
+.knob { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.switch[aria-checked='true'] .knob { transform: translateX(12px); }
+@media (max-width: 400px) { .modal { padding: 20px 18px 22px; } .timer { font-size: 26px; } }
+
+.compose { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.compose span { white-space: nowrap; }
+kbd { border: 1px solid var(--border); border-radius: 3px; padding: 0 5px; font-family: inherit; font-size: 0.9em; }
+.result-meaning { text-align: center; font-size: 14px; margin: 0 0 8px; }
+.result-meaning span { display: block; font-size: 12px; color: var(--absent); }
+.about ul { padding-left: 20px; }
