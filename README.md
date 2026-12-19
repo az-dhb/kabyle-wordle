@@ -1,26 +1,23 @@
-# Taqbaylit Wordle
-
-A daily five-letter word game in Taqbaylit (Kabyle), written in the Latin alphabet. Six tries, one puzzle a day, the same word for everyone.
-
-**Play it here: [Taqbaylit Wordle](https://kabyle-wordle-two.vercel.app/)**
-
-Built with React and Vite. Your progress and statistics are saved in your browser.
-
-## License
-
 ## Dictionary and data credits
 
 Taqbaylit Wordle uses Kabyle vocabulary derived from third-party open datasets.
 
-- **CC BY 4.0:** Vocabulary entries distributed under the Creative Commons Attribution 4.0 International license.
-- **MIT:** Vocabulary entries distributed under the MIT License.
-- **CC0 1.0:** Pronunciation configuration derived from an upstream CC0-licensed source.
+The vocabulary and pronunciation data are sourced from projects distributed under the following licenses:
 
-The dictionary data has been processed, normalized and filtered for five-letter gameplay. Some entries have not yet been independently reviewed by a fluent Kabyle speaker.
+- **CC BY 4.0:** Vocabulary entries from sources distributed under the Creative Commons Attribution 4.0 International license.
+- **MIT:** Vocabulary entries from sources distributed under the MIT License.
+- **CC0 1.0:** Pronunciation configuration derived from an upstream source released into the public domain under CC0 1.0.
 
-Original source and licensing information is retained in the dictionary metadata.
+The dictionary has been processed, normalized, and filtered for five-letter gameplay. Each entry retains its source identifier and available linguistic information, such as French glosses. Some entries have not yet been independently reviewed by a fluent Kabyle speaker and should therefore be considered candidates rather than individually verified vocabulary.
 
-Licenses:
-- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+### Licenses
+
+- [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - [MIT License](https://opensource.org/license/mit)
-- [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Creative Commons Zero 1.0 (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/)
+
+### Dictionary metadata
+
+Each dictionary entry includes its word, source identifier, available glosses, and verification status.
+
+The source identifiers allow entries to be traced back to their respective upstream datasets.
